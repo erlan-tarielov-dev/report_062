@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f6">
+  <title>Отчёт 062 — локальная аналитика</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>0</span><span>6</span><span>2</span></div>
+        <div class="brand-copy">
+          <strong>Отчёт 062</strong>
+          <span>Аналитика операций</span>
+        </div>
+      </div>
+      <div class="privacy-pill"><span class="privacy-dot"></span>Файл обрабатывается на вашем устройстве</div>
+    </header>
+
+    <main>
+      <section class="welcome" id="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ЛОКАЛЬНАЯ СВОДКА ФОРМЫ 062</p>
+          <h1>Все операции<br><span>в одной понятной сводке</span></h1>
+          <p class="welcome-description">Загрузите Excel-отчёт, чтобы увидеть реализацию, приобретения, НДС, динамику по месяцам и расчёты по контрагентам.</p>
+          <div class="feature-list">
+            <span><i>✓</i> Итоги по двум приложениям</span>
+            <span><i>✓</i> Поиск по документам и контрагентам</span>
+            <span><i>✓</i> Без загрузки данных в интернет</span>
+          </div>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card">
+            <div class="art-card-top"><span>ОБОРОТЫ</span><b>062</b></div>
+            <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="art-values"><span>Реализация</span><strong>Приобретения</strong></div>
+          </div>
+          <div class="art-stamp">KGS<br><small>СОМ</small></div>
+        </div>
+      </section>
+
+      <section class="upload-panel" id="upload-panel">
+        <input id="file-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13.5v5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="dropzone-title">Перетащите сюда файл отчёта 062</span>
+          <span class="dropzone-subtitle">или выберите его на компьютере</span>
+          <span class="choose-button">Выбрать Excel-файл</span>
+          <span class="file-note">Поддерживается формат .xlsx</span>
+        </label>
+        <div class="load-status" id="load-status" role="status" aria-live="polite"></div>
+        <div class="error-message" id="error-message" role="alert" hidden></div>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="report-toolbar">
+          <div class="report-title-wrap">
+            <p class="eyebrow"><span class="eyebrow-line"></span> ОТЧЁТ ЗАГРУЖЕН</p>
+            <h2 id="report-title">Сводка отчёта 062</h2>
+            <div class="report-meta">
+              <span class="meta-file"><span class="meta-file-icon">XLSX</span><span id="file-name">—</span></span>
+              <span class="meta-separator"></span>
+              <span id="report-period">Период: —</span>
+              <span class="meta-separator"></span>
+              <span id="record-count">— операций</span>
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <button class="button button-quiet" id="print-button" type="button" title="Печать или сохранение в PDF">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              Печать / PDF
+            </button>
+            <button class="button button-primary" id="replace-button" type="button">Загрузить другой отчёт</button>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="metric-card metric-sales">
+            <div class="metric-heading"><span>РЕАЛИЗАЦИЯ</span><span class="metric-icon">↗</span></div>
+            <div class="metric-number" id="sales-net">—</div>
+            <div class="metric-caption">стоимость без НДС</div>
+            <div class="metric-details">
+              <div><span>НДС</span><strong id="sales-vat">—</strong></div>
+              <div><span>С НДС</span><strong id="sales-gross">—</strong></div>
+            </div>
+            <div class="metric-foot"><span id="sales-docs">— документов</span><span id="buyers-count">— покупателей</span></div>
+          </article>
+
+          <article class="metric-card metric-purchases">
+            <div class="metric-heading"><span>ПРИОБРЕТЕНИЯ</span><span class="metric-icon">↙</span></div>
+            <div class="metric-number" id="purchases-net">—</div>
+            <div class="metric-caption">стоимость без НДС</div>
+            <div class="metric-details">
+              <div><span>Входящий НДС</span><strong id="purchases-vat">—</strong></div>
+              <div><span>С НДС</span><strong id="purchases-gross">—</strong></div>
+              <div><span>К зачету</span><strong id="purchases-credit">—</strong></div>
+            </div>
+            <div class="metric-foot"><span id="purchases-docs">— документов</span><span id="suppliers-count">— поставщиков</span></div>
+          </article>
+
+          <article class="metric-card metric-tax">
+            <div class="metric-heading"><span>РАЗНИЦА ПО НДС</span><span class="metric-icon">∆</span></div>
+            <div class="metric-number" id="vat-difference">—</div>
+            <div class="metric-caption">НДС реализации минус НДС к зачету</div>
+            <div class="metric-details">
+              <div><span>НДС реализации</span><strong id="vat-output">—</strong></div>
+              <div><span>НДС к зачету</span><strong id="vat-input-credit">—</strong></div>
+            </div>
+            <div class="metric-foot"><span class="metric-note">Справочный расчёт по этим реестрам</span></div>
+          </article>
+
+          <article class="metric-card metric-flow">
+            <div class="metric-heading"><span>СРАВНЕНИЕ ОБОРОТОВ</span><span class="metric-icon">∑</span></div>
+            <div class="metric-number" id="turnover-difference">—</div>
+            <div class="metric-caption">реализация минус приобретения</div>
+            <div class="metric-details">
+              <div><span>Реализация</span><strong id="flow-sales">—</strong></div>
+              <div><span>Приобретения</span><strong id="flow-purchases">—</strong></div>
+            </div>
+            <div class="metric-foot"><span class="metric-note">Разница оборотов не равна прибыли</span></div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> СТРУКТУРА ОТЧЁТА</p><h3>Операции и контрагенты</h3></div>
+          <div class="mini-legend"><span><i class="legend-dot sales-dot"></i>Реализация</span><span><i class="legend-dot purchase-dot"></i>Приобретения</span></div>
+        </div>
+
+        <div class="insight-grid">
+          <article class="panel monthly-panel">
+            <div class="panel-heading"><div><h4>Динамика по месяцам</h4><p>Суммы без НДС по дате поставки</p></div><span class="panel-tag">KGS</span></div>
+            <div id="monthly-chart" class="monthly-chart"></div>
+          </article>
+          <article class="panel partner-panel">
+            <div class="panel-heading"><div><h4>Крупнейшие покупатели</h4><p>По сумме реализации без НДС</p></div><span class="panel-icon">↗</span></div>
+            <div id="top-buyers" class="partner-list"></div>
+          </article>
+          <article class="panel partner-panel">
+            <div class="panel-heading"><div><h4>Крупнейшие поставщики</h4><p>По сумме приобретений без НДС</p></div><span class="panel-icon">↙</span></div>
+            <div id="top-suppliers" class="partner-list"></div>
+          </article>
+        </div>
+
+        <section class="panel transactions-panel">
+          <div class="transactions-heading">
+            <div><h4>Документы по разделам</h4><p id="table-count">Все операции из загруженного отчёта</p></div>
+            <div class="table-actions">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="search-input" type="search" placeholder="Поиск по документу или контрагенту" autocomplete="off">
+              </label>
+              <select id="type-filter" class="type-filter" aria-label="Фильтр по типу операции">
+                <option value="all">Все операции</option>
+                <option value="sale">Реализация</option>
+                <option value="purchase">Приобретения</option>
+              </select>
+              <button class="button button-quiet export-button" id="export-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                CSV
+              </button>
+            </div>
+          </div>
+          <div class="operation-section-list">
+            <section class="operation-section" id="sales-section">
+              <div class="operation-section-head">
+                <div><h5>Реализация</h5><p id="sales-table-count">—</p></div>
+                <span class="operation-section-mark sale-mark">РЕАЛИЗАЦИЯ</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Дата поставки</th><th>Документ</th><th>Покупатель</th><th class="numeric">Без НДС</th><th class="numeric">НДС</th><th class="numeric">НДС к зачету</th><th class="numeric">С НДС</th></tr></thead>
+                  <tbody id="transactions-sales-body"></tbody>
+                  <tfoot><tr class="total-row"><th colspan="3">Итого реализации</th><td id="sales-total-net" class="numeric">—</td><td id="sales-total-vat" class="numeric">—</td><td id="sales-total-credit" class="numeric">—</td><td id="sales-total-gross" class="numeric">—</td></tr></tfoot>
+                </table>
+              </div>
+              <div class="table-footer"><span id="sales-shown-count">—</span><button class="button button-load-more" id="sales-load-more" type="button" hidden>Показать ещё</button></div>
+            </section>
+
+            <section class="operation-section" id="purchases-section">
+              <div class="operation-section-head">
+                <div><h5>Приобретения</h5><p id="purchases-table-count">—</p></div>
+                <span class="operation-section-mark purchase-mark">ПРИОБРЕТЕНИЯ</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Дата поставки</th><th>Документ</th><th>Поставщик</th><th class="numeric">Без НДС</th><th class="numeric">НДС</th><th class="numeric">НДС к зачету</th><th class="numeric">С НДС</th></tr></thead>
+                  <tbody id="transactions-purchases-body"></tbody>
+                  <tfoot><tr class="total-row"><th colspan="3">Итого приобретений</th><td id="purchases-total-net" class="numeric">—</td><td id="purchases-total-vat" class="numeric">—</td><td id="purchases-total-credit" class="numeric">—</td><td id="purchases-total-gross" class="numeric">—</td></tr></tfoot>
+                </table>
+              </div>
+              <div class="table-footer"><span id="purchases-shown-count">—</span><button class="button button-load-more" id="purchases-load-more" type="button" hidden>Показать ещё</button></div>
+            </section>
+          </div>
+          <div class="table-empty" id="table-empty" hidden>По заданным условиям ничего не найдено.</div>
+        </section>
+
+        <p class="disclaimer"><span>ⓘ</span> Суммы собраны из строк приложений 01 и 02 по дате поставки. Разница по НДС — справочный расчёт по данным этого файла; она не учитывает корректировки и другие налоговые данные. Сравнение реализации и приобретений не является расчётом прибыли.</p>
+      </section>
+    </main>
+    <footer class="app-footer"><span>Отчёт 062 · локальный инструмент</span><span>Сводка рассчитывается из строк Excel</span></footer>
+  </div>
+</body>
+</html>
